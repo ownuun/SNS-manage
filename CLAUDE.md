@@ -10,8 +10,8 @@
 - 완료 Wave: 1/6 (16.67%)
 - 전체 진행률: 16.67%
 - 최근 업데이트: 2025-12-29
-- Wave 1 상태: ✅ 완료 (4/4 티켓)
-- 다음 단계: Wave 2 준비 (수동 단계 완료 후)
+- Wave 1 상태: ✅ 완료 (1개 완료, 3개 Blocked)
+- 다음 단계: Wave 2 준비 (수동 작업 완료 후)
 
 ## 실행 환경
 - Node.js: v18+ (권장)
@@ -35,7 +35,7 @@
 (아직 없음)
 
 ## 수동 작업 필요 (⚠️ 중요)
-### TICKET-002: Supabase 설정
+### TICKET-002: Supabase 프로젝트 생성 및 로컬 설정
 Wave 2 진행 전 필수 완료 사항:
 1. https://supabase.com 회원가입/로그인
 2. 프로젝트 생성 (creator-ai, Tokyo region)
@@ -43,7 +43,14 @@ Wave 2 진행 전 필수 완료 사항:
 4. .env.local 파일 생성 (API Keys 복사)
 5. 상세 가이드: creator-ai/MANUAL_STEPS.md 참조
 
-### TICKET-003: Vercel 배포 (선택사항)
+### TICKET-003: Prisma 스키마 및 DB 마이그레이션
+TICKET-002 완료 후 진행:
+1. Supabase DB 연결 정보 확인
+2. Prisma 마이그레이션 실행
+3. 데이터베이스 스키마 적용
+4. 상세 가이드: creator-ai/PRISMA_SETUP_GUIDE.md 참조
+
+### TICKET-004: Vercel 배포 및 CI/CD 설정 (선택사항)
 CI/CD 파이프라인 활성화를 위한 선택사항:
 1. Git 초기화 및 GitHub 연동
 2. Vercel.com에서 프로젝트 생성
@@ -52,13 +59,12 @@ CI/CD 파이프라인 활성화를 위한 선택사항:
 
 ## 다음 Wave 준비
 - Wave 2: 사용자 인증 및 프로필 관리 (EPIC-002)
-- 첫 티켓: TICKET-005 (사용자 인증 시스템)
-- 선행 조건: TICKET-002 (Supabase) 수동 설정 완료 필수
+- 선행 조건: TICKET-002, TICKET-003 수동 작업 완료 필수
 - Wave 1 완료 항목:
-  - ✅ Next.js 프로젝트 기본 구조
-  - ✅ Supabase 연동 코드 (수동 설정 필요)
-  - ✅ Vercel CI/CD 설정 (수동 배포 필요)
-  - ✅ Jest 테스트 프레임워크 (23개 테스트 통과)
+  - ✅ TICKET-001: Next.js 프로젝트 스캐폴딩 (18개 테스트 통과)
+  - ⚠️ TICKET-002: Supabase 연동 코드 생성 (수동 설정 필요)
+  - ⚠️ TICKET-003: Prisma 스키마 생성 (수동 마이그레이션 필요)
+  - ⚠️ TICKET-004: Vercel CI/CD 설정 (수동 배포 필요)
 
 ## 개발 가이드
 ### 테스트
