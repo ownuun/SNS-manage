@@ -22,9 +22,6 @@ const nextConfig: NextConfig = {
   // Performance
   poweredByHeader: false,
 
-  // Build optimization
-  swcMinify: true,
-
   // Experimental features for better performance
   experimental: {
     optimizeCss: true,

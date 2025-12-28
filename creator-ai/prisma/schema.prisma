@@ -1,0 +1,177 @@
+// Creator AI - Prisma Schema
+// Database: PostgreSQL (Supabase)
+// Tables: 8
+// Generated: 2025-12-29
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+// ========================================
+// 1. users - 사용자 계정
+// ========================================
+model User {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email     String   @unique @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  // Relations
+  profiles       Profile[]
+  generatedPosts GeneratedPost[]
+  snsAccounts    SnsAccount[]
+  apiUsageLogs   ApiUsageLog[]
+
+  @@index([email])
+  @@index([createdAt(sort: Desc)])
+  @@map("users")
+}
+
+// ========================================
+// 2. profiles - 사용자 페르소나
+// ========================================
+model Profile {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  name        String   @db.VarChar(100)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  // Relations
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brainReferences BrainReference[]
+  handReferences  HandReference[]
+  generatedPosts  GeneratedPost[]
+
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@map("profiles")
+}
+
+// ========================================
+// 3. brain_references - 지식 레퍼런스
+// ========================================
+model BrainReference {
+  id        String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  profileId String                       @map("profile_id") @db.Uuid
+  label     String                       @db.VarChar(200)
+  content   String                       @db.Text
+  embedding Unsupported("vector(1536)")?
+  createdAt DateTime                     @default(now()) @map("created_at") @db.Timestamp(6)
+
+  // Relations
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+  @@index([createdAt(sort: Desc)])
+  @@map("brain_references")
+}
+
+// ========================================
+// 4. hand_references - 스타일 레퍼런스
+// ========================================
+model HandReference {
+  id        String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  profileId String                       @map("profile_id") @db.Uuid
+  label     String                       @db.VarChar(200)
+  content   String                       @db.Text
+  embedding Unsupported("vector(1536)")?
+  createdAt DateTime                     @default(now()) @map("created_at") @db.Timestamp(6)
+
+  // Relations
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+  @@index([createdAt(sort: Desc)])
+  @@map("hand_references")
+}
+
+// ========================================
+// 5. generated_posts - AI 생성 글
+// ========================================
+model GeneratedPost {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  profileId String?  @map("profile_id") @db.Uuid
+  topic     String   @db.Text
+  platform  String   @db.VarChar(50)
+  content   String   @db.Text
+  metadata  Json?    @db.JsonB
+  posted    Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  // Relations
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile Profile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([profileId])
+  @@index([platform])
+  @@index([posted])
+  @@index([createdAt(sort: Desc)])
+  @@map("generated_posts")
+}
+
+// ========================================
+// 6. sns_accounts - SNS 계정 연동
+// ========================================
+model SnsAccount {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  platform     String    @db.VarChar(50)
+  accountId    String    @map("account_id") @db.VarChar(255)
+  accessToken  String    @map("access_token") @db.Text
+  refreshToken String?   @map("refresh_token") @db.Text
+  expiresAt    DateTime? @map("expires_at") @db.Timestamp(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, platform])
+  @@index([userId])
+  @@index([platform])
+  @@map("sns_accounts")
+}
+
+// ========================================
+// 7. platforms - 지원 플랫폼
+// ========================================
+model Platform {
+  name           String  @id @db.VarChar(50)
+  displayName    String  @map("display_name") @db.VarChar(100)
+  charLimit      Int?    @map("char_limit")
+  hashtagSupport Boolean @default(true) @map("hashtag_support")
+  imageSupport   Boolean @default(true) @map("image_support")
+
+  @@map("platforms")
+}
+
+// ========================================
+// 8. api_usage_logs - API 사용 로그
+// ========================================
+model ApiUsageLog {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  apiType    String   @map("api_type") @db.VarChar(50)
+  tokensUsed Int      @map("tokens_used")
+  cost       Decimal  @db.Decimal(10, 4)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([apiType])
+  @@index([createdAt(sort: Desc)])
+  @@map("api_usage_logs")
+}

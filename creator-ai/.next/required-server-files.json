@@ -18,6 +18,7 @@
         3840
       ],
       "imageSizes": [
+        16,
         32,
         48,
         64,
@@ -33,6 +34,7 @@
       "disableStaticImages": false,
       "minimumCacheTTL": 14400,
       "formats": [
+        "image/avif",
         "image/webp"
       ],
       "maximumRedirects": 3,
@@ -93,7 +95,7 @@
     "basePath": "",
     "expireTime": 31536000,
     "generateEtags": true,
-    "poweredByHeader": true,
+    "poweredByHeader": false,
     "cacheHandlers": {},
     "cacheMaxMemorySize": 52428800,
     "compress": true,
@@ -119,7 +121,7 @@
       "authInterrupts": false,
       "fetchCacheKeyPrefix": "",
       "isrFlushToDisk": true,
-      "optimizeCss": false,
+      "optimizeCss": true,
       "nextScriptWorkers": false,
       "disableOptimizedLoading": false,
       "largePageDataBytes": 128000,
@@ -157,7 +159,8 @@
     ".next\\BUILD_ID",
     ".next\\server\\next-font-manifest.js",
     ".next\\server\\next-font-manifest.json",
-    ".next\\required-server-files.json"
+    ".next\\required-server-files.json",
+    ".next\\static\\chunks\\4723afc982a8763d.css"
   ],
   "ignore": []
 }
