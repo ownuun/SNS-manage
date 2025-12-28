@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크리에이터 글쓰기 도구 - 와이어프레임</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .screen {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 70px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Content */
+        .content {
+            padding: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #333;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            background: #000;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+
+        .btn-secondary:hover {
+            background: #f9f9f9;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+            display: inline-block;
+        }
+
+        /* Input */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        /* Bottom Tab Bar */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 480px;
+            width: 100%;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            padding: 8px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .tab-item.active {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Cards */
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Profile List */
+        .profile-item {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .profile-item:hover {
+            border-color: #333;
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-meta {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Reference List */
+        .ref-list {
+            margin-top: 16px;
+        }
+
+        .ref-item {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .ref-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .ref-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .ref-tag {
+            font-size: 11px;
+            background: #eee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #666;
+        }
+
+        .ref-preview {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            margin: 16px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-size: 15px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Platform Result Grid */
+        .platform-grid {
+            display: grid;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .platform-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .platform-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .platform-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .platform-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 12px;
+            min-height: 100px;
+        }
+
+        .platform-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-text {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            margin: 16px 0;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .radio-item input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Two Button Layout */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash" class="screen active">
+    <div class="content" style="text-align: center; padding-top: 40vh;">
+        <div style="font-size: 32px; font-weight: 700; margin-bottom: 8px;">Creator AI</div>
+        <div style="font-size: 14px; color: #999;">크리에이터 글쓰기 도구</div>
+    </div>
+    <script>
+        setTimeout(() => showScreen('login'), 1500);
+    </script>
+</div>
+
+<!-- Login Screen -->
+<div id="login" class="screen">
+    <div class="content" style="padding-top: 30vh;">
+        <h1 style="font-size: 28px; margin-bottom: 8px;">Creator AI</h1>
+        <p style="color: #999; margin-bottom: 48px;">여러 SNS를 위한 AI 글쓰기</p>
+
+        <div class="form-group">
+            <label>이메일</label>
+            <input type="email" placeholder="your@email.com">
+        </div>
+
+        <div class="form-group">
+            <label>비밀번호</label>
+            <input type="password" placeholder="비밀번호 입력">
+        </div>
+
+        <button class="btn" onclick="showScreen('profile-list')">로그인</button>
+        <button class="btn btn-secondary" onclick="showScreen('signup')">회원가입</button>
+
+        <div style="text-align: center; margin-top: 16px;">
+            <a href="#" style="font-size: 14px; color: #666;">비밀번호를 잊으셨나요?</a>
+        </div>
+    </div>
+</div>
+
+<!-- Signup Screen -->
+<div id="signup" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('login')">←</button>
+        <div class="header-title">회원가입</div>
+    </div>
+
+    <div class="content">
+        <div class="form-group">
+            <label>이메일</label>
+            <input type="email" placeholder="your@email.com">
+        </div>
+
+        <div class="form-group">
+            <label>비밀번호</label>
+            <input type="password" placeholder="8자 이상">
+        </div>
+
+        <div class="form-group">
+            <label>비밀번호 확인</label>
+            <input type="password" placeholder="비밀번호 다시 입력">
+        </div>
+
+        <button class="btn" onclick="showScreen('profile-list')">가입하기</button>
+    </div>
+</div>
+
+<!-- Profile List (Home) -->
+<div id="profile-list" class="screen">
+    <div class="header">
+        <div class="header-title">프로필</div>
+    </div>
+
+    <div class="content">
+        <p style="color: #666; margin-bottom: 16px;">프로필을 선택하거나 새로 만드세요</p>
+
+        <div class="profile-item" onclick="showScreen('write')">
+            <div class="profile-name">일상 계정</div>
+            <div class="profile-meta">뇌 레퍼런스 3개 | 손 레퍼런스 2개</div>
+        </div>
+
+        <div class="profile-item" onclick="showScreen('write')">
+            <div class="profile-name">전문가 계정</div>
+            <div class="profile-meta">뇌 레퍼런스 5개 | 손 레퍼런스 1개</div>
+        </div>
+
+        <button class="btn" onclick="showScreen('create-profile')">+ 새 프로필 만들기</button>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="showScreen('profile-list')">
+            <span class="tab-icon">◉</span>
+            프로필
+        </div>
+        <div class="tab-item" onclick="showScreen('write')">
+            <span class="tab-icon">✎</span>
+            글쓰기
+        </div>
+        <div class="tab-item" onclick="showScreen('history')">
+            <span class="tab-icon">☰</span>
+            히스토리
+        </div>
+        <div class="tab-item" onclick="showScreen('settings')">
+            <span class="tab-icon">⚙</span>
+            설정
+        </div>
+    </div>
+</div>
+
+<!-- Create Profile -->
+<div id="create-profile" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('profile-list')">←</button>
+        <div class="header-title">새 프로필 만들기</div>
+    </div>
+
+    <div class="content">
+        <div class="form-group">
+            <label>프로필 이름</label>
+            <input type="text" placeholder="예: 일상 계정, 전문가 계정">
+        </div>
+
+        <button class="btn" onclick="showScreen('add-reference')">다음: 레퍼런스 등록</button>
+    </div>
+</div>
+
+<!-- Add Reference -->
+<div id="add-reference" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('profile-list')">←</button>
+        <div class="header-title">레퍼런스 등록</div>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <div class="section-title">뇌 레퍼런스 (지식/내용)</div>
+
+            <div class="ref-list">
+                <div class="ref-item">
+                    <div class="ref-header">
+                        <span class="ref-label">내 글</span>
+                        <span class="ref-tag">뇌</span>
+                    </div>
+                    <div class="ref-preview">오늘 카페에서 작업하면서 느낀 건데, 혼자 일하는 시간이 정말 소중하다는 거예요...</div>
+                </div>
+
+                <div class="ref-item">
+                    <div class="ref-header">
+                        <span class="ref-label">A 인플루언서</span>
+                        <span class="ref-tag">뇌</span>
+                    </div>
+                    <div class="ref-preview">창업 초기에는 완벽한 제품보다 빠른 실행이 중요합니다. MVP를 만들어서...</div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label>새 레퍼런스 추가</label>
+                <input type="text" placeholder="누구 글인가요? (예: 내 글, B 전문가)" style="margin-bottom: 8px;">
+                <textarea placeholder="텍스트를 붙여넣으세요"></textarea>
+            </div>
+
+            <button class="btn btn-secondary">+ 뇌에 추가</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">손 레퍼런스 (말투/스타일)</div>
+
+            <div class="ref-list">
+                <div class="ref-item">
+                    <div class="ref-header">
+                        <span class="ref-label">내 글</span>
+                        <span class="ref-tag">손</span>
+                    </div>
+                    <div class="ref-preview">오늘도 열심히 달렸어요! 화이팅 넘치는 하루였답니다 ㅎㅎ</div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label>새 레퍼런스 추가</label>
+                <input type="text" placeholder="누구 글인가요? (예: 내 글, C 인플루언서)" style="margin-bottom: 8px;">
+                <textarea placeholder="텍스트를 붙여넣으세요"></textarea>
+            </div>
+
+            <button class="btn btn-secondary">+ 손에 추가</button>
+        </div>
+
+        <button class="btn" onclick="showScreen('profile-list')">저장하고 완료</button>
+    </div>
+</div>
+
+<!-- Write Screen -->
+<div id="write" class="screen">
+    <div class="header">
+        <div class="header-title">글쓰기</div>
+    </div>
+
+    <div class="content">
+        <div class="form-group">
+            <label>프로필 선택</label>
+            <select style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+                <option>일상 계정</option>
+                <option>전문가 계정</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>글감 (주제/키워드)</label>
+            <textarea placeholder="예: 오늘 카페에서 일한 이야기"></textarea>
+        </div>
+
+        <div class="section">
+            <div class="section-title">언어 선택</div>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="language" value="ko" checked>
+                    <label>한글만</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="language" value="en">
+                    <label>영어만</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="language" value="both">
+                    <label>둘 다</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">플랫폼 선택</div>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="instagram" checked>
+                    <label for="instagram">인스타그램</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="twitter" checked>
+                    <label for="twitter">트위터 / X</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="blog" checked>
+                    <label for="blog">블로그</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="linkedin">
+                    <label for="linkedin">링크드인</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="brunch">
+                    <label for="brunch">브런치</label>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="showScreen('result')">생성하기</button>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="showScreen('profile-list')">
+            <span class="tab-icon">◉</span>
+            프로필
+        </div>
+        <div class="tab-item active" onclick="showScreen('write')">
+            <span class="tab-icon">✎</span>
+            글쓰기
+        </div>
+        <div class="tab-item" onclick="showScreen('history')">
+            <span class="tab-icon">☰</span>
+            히스토리
+        </div>
+        <div class="tab-item" onclick="showScreen('settings')">
+            <span class="tab-icon">⚙</span>
+            설정
+        </div>
+    </div>
+</div>
+
+<!-- Result Screen -->
+<div id="result" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('write')">←</button>
+        <div class="header-title">생성 결과</div>
+    </div>
+
+    <div class="content">
+        <p style="color: #666; margin-bottom: 16px;">선택한 플랫폼별로 최적화된 글이 생성되었습니다</p>
+
+        <div class="platform-grid">
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-name">인스타그램</div>
+                </div>
+                <div class="platform-content">
+오늘 카페에서 작업하는 시간이 정말 행복했어요 ☕
+
+혼자만의 시간이 주는 평온함,
+그 속에서 찾은 작은 영감들이
+하루를 특별하게 만들어주더라구요 ✨
+
+#카페 #일상 #작업 #힐링타임 #소소한행복
+                </div>
+                <div class="platform-actions">
+                    <button class="btn btn-secondary btn-small" onclick="alert('재생성 중...')">재생성</button>
+                    <button class="btn btn-secondary btn-small" onclick="showScreen('edit-instagram')">수정</button>
+                    <button class="btn btn-small">포스팅</button>
+                </div>
+            </div>
+
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-name">트위터 / X</div>
+                </div>
+                <div class="platform-content">
+카페에서 혼자 일하는 시간 = 최고의 힐링
+
+조용한 공간에서 키보드 두드리는 소리만 들으면서
+집중하는 그 순간이 진짜 좋음
+
+이게 바로 나만의 루틴 ☕
+                </div>
+                <div class="platform-actions">
+                    <button class="btn btn-secondary btn-small" onclick="alert('재생성 중...')">재생성</button>
+                    <button class="btn btn-secondary btn-small" onclick="showScreen('edit-twitter')">수정</button>
+                    <button class="btn btn-small">포스팅</button>
+                </div>
+            </div>
+
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-name">블로그</div>
+                </div>
+                <div class="platform-content">
+**카페에서 일하며 찾은 나만의 시간**
+
+오늘은 집 근처 카페에서 작업을 했다. 평소처럼 노트북을 펼치고 앉았는데, 오늘따라 유독 집중이 잘 됐다.
+
+혼자만의 공간에서 오롯이 내 일에 몰두하는 시간. 주변의 소음은 오히려 백색소음처럼 느껴지고, 커피 한 잔의 여유가 생각을 정리하는 데 도움이 됐다.
+
+이런 시간이 나에게는 정말 소중하다. 바쁜 일상 속에서 찾은 작은 평온함...
+                </div>
+                <div class="platform-actions">
+                    <button class="btn btn-secondary btn-small" onclick="alert('재생성 중...')">재생성</button>
+                    <button class="btn btn-secondary btn-small" onclick="showScreen('edit-blog')">수정</button>
+                    <button class="btn btn-small">복사</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="showScreen('post-all')">전체 승인 및 포스팅</button>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="showScreen('profile-list')">
+            <span class="tab-icon">◉</span>
+            프로필
+        </div>
+        <div class="tab-item active" onclick="showScreen('write')">
+            <span class="tab-icon">✎</span>
+            글쓰기
+        </div>
+        <div class="tab-item" onclick="showScreen('history')">
+            <span class="tab-icon">☰</span>
+            히스토리
+        </div>
+        <div class="tab-item" onclick="showScreen('settings')">
+            <span class="tab-icon">⚙</span>
+            설정
+        </div>
+    </div>
+</div>
+
+<!-- Edit Instagram -->
+<div id="edit-instagram" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('result')">←</button>
+        <div class="header-title">인스타그램 수정</div>
+    </div>
+
+    <div class="content">
+        <div class="form-group">
+            <label>내용</label>
+            <textarea style="min-height: 200px;">오늘 카페에서 작업하는 시간이 정말 행복했어요 ☕
+
+혼자만의 시간이 주는 평온함,
+그 속에서 찾은 작은 영감들이
+하루를 특별하게 만들어주더라구요 ✨
+
+#카페 #일상 #작업 #힐링타임 #소소한행복</textarea>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="showScreen('result')">취소</button>
+            <button class="btn" onclick="showScreen('result')">저장</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Twitter -->
+<div id="edit-twitter" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('result')">←</button>
+        <div class="header-title">트위터 수정</div>
+    </div>
+
+    <div class="content">
+        <div class="form-group">
+            <label>내용 (280자 제한)</label>
+            <textarea style="min-height: 150px;">카페에서 혼자 일하는 시간 = 최고의 힐링
+
+조용한 공간에서 키보드 두드리는 소리만 들으면서
+집중하는 그 순간이 진짜 좋음
+
+이게 바로 나만의 루틴 ☕</textarea>
+            <div style="text-align: right; font-size: 12px; color: #999; margin-top: 4px;">98 / 280</div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="showScreen('result')">취소</button>
+            <button class="btn" onclick="showScreen('result')">저장</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Blog -->
+<div id="edit-blog" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('result')">←</button>
+        <div class="header-title">블로그 수정</div>
+    </div>
+
+    <div class="content">
+        <div class="form-group">
+            <label>제목</label>
+            <input type="text" value="카페에서 일하며 찾은 나만의 시간">
+        </div>
+
+        <div class="form-group">
+            <label>내용</label>
+            <textarea style="min-height: 300px;">**카페에서 일하며 찾은 나만의 시간**
+
+오늘은 집 근처 카페에서 작업을 했다. 평소처럼 노트북을 펼치고 앉았는데, 오늘따라 유독 집중이 잘 됐다.
+
+혼자만의 공간에서 오롯이 내 일에 몰두하는 시간. 주변의 소음은 오히려 백색소음처럼 느껴지고, 커피 한 잔의 여유가 생각을 정리하는 데 도움이 됐다.
+
+이런 시간이 나에게는 정말 소중하다. 바쁜 일상 속에서 찾은 작은 평온함...</textarea>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="showScreen('result')">취소</button>
+            <button class="btn" onclick="showScreen('result')">저장</button>
+        </div>
+    </div>
+</div>
+
+<!-- Post All Confirmation -->
+<div id="post-all" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('result')">←</button>
+        <div class="header-title">최종 승인</div>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <div class="card-title">포스팅 확인</div>
+            <div class="card-desc">다음 플랫폼에 글이 업로드됩니다:</div>
+        </div>
+
+        <div style="margin: 16px 0;">
+            <div style="padding: 12px; border-left: 3px solid #333; background: #f9f9f9; margin-bottom: 8px;">
+                ✓ 인스타그램 - 자동 포스팅
+            </div>
+            <div style="padding: 12px; border-left: 3px solid #333; background: #f9f9f9; margin-bottom: 8px;">
+                ✓ 트위터 / X - 자동 포스팅
+            </div>
+            <div style="padding: 12px; border-left: 3px solid #999; background: #f9f9f9;">
+                ✓ 블로그 - 수동 복사 필요
+            </div>
+        </div>
+
+        <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; margin: 16px 0;">
+            <p style="font-size: 13px; color: #666;">
+                포스팅 후에는 취소할 수 없습니다. 내용을 다시 한 번 확인해주세요.
+            </p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="showScreen('result')">취소</button>
+            <button class="btn" onclick="showScreen('post-success')">확인 및 포스팅</button>
+        </div>
+    </div>
+</div>
+
+<!-- Post Success -->
+<div id="post-success" class="screen">
+    <div class="content" style="text-align: center; padding-top: 30vh;">
+        <div style="font-size: 48px; margin-bottom: 16px;">✓</div>
+        <h2 style="margin-bottom: 8px;">포스팅 완료!</h2>
+        <p style="color: #666; margin-bottom: 32px;">선택한 플랫폼에 글이 업로드되었습니다.</p>
+
+        <button class="btn" onclick="showScreen('write')">새 글 쓰기</button>
+        <button class="btn btn-secondary" onclick="showScreen('history')">히스토리 보기</button>
+    </div>
+</div>
+
+<!-- History Screen -->
+<div id="history" class="screen">
+    <div class="header">
+        <div class="header-title">히스토리</div>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <div class="card-title">카페에서 일한 이야기</div>
+                <div style="font-size: 12px; color: #999;">2시간 전</div>
+            </div>
+            <div class="card-desc" style="margin-bottom: 8px;">
+                인스타그램, 트위터, 블로그
+            </div>
+            <button class="btn btn-secondary btn-small">다시 보기</button>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <div class="card-title">새로운 프로젝트 시작</div>
+                <div style="font-size: 12px; color: #999;">어제</div>
+            </div>
+            <div class="card-desc" style="margin-bottom: 8px;">
+                링크드인, 브런치
+            </div>
+            <button class="btn btn-secondary btn-small">다시 보기</button>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                <div class="card-title">주말 루틴 공유</div>
+                <div style="font-size: 12px; color: #999;">3일 전</div>
+            </div>
+            <div class="card-desc" style="margin-bottom: 8px;">
+                인스타그램, 트위터
+            </div>
+            <button class="btn btn-secondary btn-small">다시 보기</button>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="showScreen('profile-list')">
+            <span class="tab-icon">◉</span>
+            프로필
+        </div>
+        <div class="tab-item" onclick="showScreen('write')">
+            <span class="tab-icon">✎</span>
+            글쓰기
+        </div>
+        <div class="tab-item active" onclick="showScreen('history')">
+            <span class="tab-icon">☰</span>
+            히스토리
+        </div>
+        <div class="tab-item" onclick="showScreen('settings')">
+            <span class="tab-icon">⚙</span>
+            설정
+        </div>
+    </div>
+</div>
+
+<!-- Settings Screen -->
+<div id="settings" class="screen">
+    <div class="header">
+        <div class="header-title">설정</div>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <div class="section-title">계정</div>
+            <div class="card">
+                <div class="card-title">프로필 관리</div>
+                <div class="card-desc">저장된 프로필 보기 및 수정</div>
+            </div>
+            <div class="card" onclick="showScreen('sns-connect')">
+                <div class="card-title">SNS 계정 연동</div>
+                <div class="card-desc">인스타그램, 트위터 등 연결</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">앱 설정</div>
+            <div class="card">
+                <div class="card-title">언어 설정</div>
+                <div class="card-desc">한국어</div>
+            </div>
+            <div class="card">
+                <div class="card-title">알림 설정</div>
+                <div class="card-desc">푸시 알림 관리</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">기타</div>
+            <div class="card">
+                <div class="card-title">이용약관</div>
+            </div>
+            <div class="card">
+                <div class="card-title">개인정보처리방침</div>
+            </div>
+            <div class="card">
+                <div class="card-title">로그아웃</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab-item" onclick="showScreen('profile-list')">
+            <span class="tab-icon">◉</span>
+            프로필
+        </div>
+        <div class="tab-item" onclick="showScreen('write')">
+            <span class="tab-icon">✎</span>
+            글쓰기
+        </div>
+        <div class="tab-item" onclick="showScreen('history')">
+            <span class="tab-icon">☰</span>
+            히스토리
+        </div>
+        <div class="tab-item active" onclick="showScreen('settings')">
+            <span class="tab-icon">⚙</span>
+            설정
+        </div>
+    </div>
+</div>
+
+<!-- SNS Connect Screen -->
+<div id="sns-connect" class="screen">
+    <div class="header">
+        <button class="back-btn" onclick="showScreen('settings')">←</button>
+        <div class="header-title">SNS 계정 연동</div>
+    </div>
+
+    <div class="content">
+        <p style="color: #666; margin-bottom: 16px;">연동하면 원클릭으로 포스팅할 수 있습니다</p>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div class="card-title">인스타그램</div>
+                    <div style="font-size: 13px; color: #666;">@your_account</div>
+                </div>
+                <button class="btn btn-secondary btn-small">연동됨</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div class="card-title">트위터 / X</div>
+                    <div style="font-size: 13px; color: #666;">@your_handle</div>
+                </div>
+                <button class="btn btn-secondary btn-small">연동됨</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div class="card-title">블로그</div>
+                    <div style="font-size: 13px; color: #999;">연동 불가 (수동 복사)</div>
+                </div>
+                <button class="btn btn-secondary btn-small" disabled style="opacity: 0.5;">해당 없음</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div class="card-title">링크드인</div>
+                    <div style="font-size: 13px; color: #999;">연결 안 됨</div>
+                </div>
+                <button class="btn btn-small">연동하기</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div class="card-title">브런치</div>
+                    <div style="font-size: 13px; color: #999;">연결 안 됨</div>
+                </div>
+                <button class="btn btn-small">연동하기</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
