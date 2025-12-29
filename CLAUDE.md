@@ -7,11 +7,11 @@
 - 기술 스택: Next.js 16.x, React 19.x, TypeScript 5.x, Tailwind CSS 4.x
 
 ## 프로젝트 진행 상황
-- 완료 Wave: 2/6 (33.33%)
-- 전체 진행률: 33.33%
+- 완료 Wave: 3/6 (50.00%)
+- 전체 진행률: 50.00%
 - 최근 업데이트: 2025-12-29
-- Wave 2 상태: ✅ 완료 (2개 완료, 0개 Blocked)
-- 다음 단계: Wave 3 (EPIC-003 계속)
+- Wave 3 상태: ✅ 완료 (4개 완료, 0개 Blocked)
+- 다음 단계: Wave 4 (EPIC-004 AI 엔진)
 
 ## 실행 환경
 - Node.js: v18+ (권장)
@@ -25,6 +25,7 @@
 - react-dom: ^19.2.3
 - @prisma/client: ^5.22.0
 - zod: latest
+- openai: ^6.15.0
 
 ### Development
 - typescript: ^5.9.3
@@ -54,11 +55,13 @@ DATABASE_URL 설정 후 진행:
 4. 상세 가이드: creator-ai/PRISMA_SETUP_GUIDE.md 참조
 
 ## 다음 Wave 준비
-- Wave 3: 로그인 UI 및 프로필 CRUD (EPIC-002 + EPIC-003)
-- 선행 조건: 없음 (Auth API 완료)
-- Wave 2 완료 항목:
-  - ✅ TICKET-005: Supabase Auth API (15개 테스트 통과)
-  - ✅ TICKET-007: Prisma 스키마 (8개 모델, 74개 테스트 통과)
+- Wave 4: AI 글 생성 엔진 (EPIC-004)
+- 선행 조건: 없음 (프로필 및 레퍼런스 시스템 완료)
+- Wave 3 완료 항목:
+  - ✅ TICKET-007: 프로필 목록 UI (9개 테스트 통과)
+  - ✅ TICKET-008: OpenAI 임베딩 서비스 (6개 테스트 통과)
+  - ✅ TICKET-009: 뇌 레퍼런스 등록 API (5개 테스트 통과)
+  - ✅ TICKET-010: 손 레퍼런스 등록 API (5개 테스트 통과)
 
 ## 개발 가이드
 ### 테스트

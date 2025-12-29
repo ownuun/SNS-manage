@@ -71,10 +71,40 @@
       "namedRegex": "^/api/auth/signup(?:/)?$"
     },
     {
+      "page": "/api/profiles",
+      "regex": "^/api/profiles(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/profiles(?:/)?$"
+    },
+    {
+      "page": "/api/references/brain",
+      "regex": "^/api/references/brain(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/references/brain(?:/)?$"
+    },
+    {
+      "page": "/api/references/hand",
+      "regex": "^/api/references/hand(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/references/hand(?:/)?$"
+    },
+    {
       "page": "/login",
       "regex": "^/login(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/profiles",
+      "regex": "^/profiles(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/profiles(?:/)?$"
+    },
+    {
+      "page": "/profiles/create",
+      "regex": "^/profiles/create(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/profiles/create(?:/)?$"
     },
     {
       "page": "/signup",

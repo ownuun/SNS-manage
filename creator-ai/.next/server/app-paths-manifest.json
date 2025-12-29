@@ -1,6 +1,8 @@
 {
   "/(auth)/login/page": "app/(auth)/login/page.js",
   "/(auth)/signup/page": "app/(auth)/signup/page.js",
+  "/(dashboard)/profiles/create/page": "app/(dashboard)/profiles/create/page.js",
+  "/(dashboard)/profiles/page": "app/(dashboard)/profiles/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/api/auth/google/callback/route": "app/api/auth/google/callback/route.js",
@@ -8,5 +10,8 @@
   "/api/auth/login/route": "app/api/auth/login/route.js",
   "/api/auth/logout/route": "app/api/auth/logout/route.js",
   "/api/auth/signup/route": "app/api/auth/signup/route.js",
+  "/api/profiles/route": "app/api/profiles/route.js",
+  "/api/references/brain/route": "app/api/references/brain/route.js",
+  "/api/references/hand/route": "app/api/references/hand/route.js",
   "/page": "app/page.js"
 }

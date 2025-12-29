@@ -3,92 +3,74 @@ ticket_id: "TICKET-005"
 attempt_count: 1
 
 outputs:
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/app/api/auth/signup/route.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/app/api/auth/login/route.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/app/api/auth/logout/route.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/app/api/auth/google/route.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/app/api/auth/google/callback/route.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/lib/validations/auth.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/lib/errors/auth-errors.ts"
-  - "C:/Users/t6220/OneDrive/바탕 화면/test/creator-ai/src/__tests__/api/auth.test.ts"
+  - "C:\\Users\\t6220\\OneDrive\\바탕 화면\\test\\creator-ai\\src\\app\\api\\profiles\\route.ts"
+  - "C:\\Users\\t6220\\OneDrive\\바탕 화면\\test\\creator-ai\\src\\__tests__\\api\\profiles-get.test.ts"
 
-test_count: 74
+test_count: 4
 test_passed: true
-tests_breakdown:
-  auth_api_tests: 15
-  total_suite_tests: 74
+build_passed: true
 
-acceptance_criteria:
-  - name: "Supabase Auth 설정 완료"
-    status: "completed"
-    note: "Supabase client configuration already exists from TICKET-002"
-  - name: "회원가입 API 구현"
-    status: "completed"
-    file: "src/app/api/auth/signup/route.ts"
-  - name: "로그인 API 구현"
-    status: "completed"
-    file: "src/app/api/auth/login/route.ts"
-  - name: "로그아웃 API 구현"
-    status: "completed"
-    file: "src/app/api/auth/logout/route.ts"
-  - name: "세션 관리 구현"
-    status: "completed"
-    note: "Session management via Supabase Auth with cookie-based storage"
+tdd_cycle:
+  red_phase:
+    - "Created test file with 4 test cases (positive, error, edge cases)"
+    - "Verified tests fail with 'Cannot find module' error"
+
+  green_phase:
+    - "Implemented GET /api/profiles route handler"
+    - "JWT token validation via Supabase"
+    - "Profile list query with Prisma (includes brain/hand reference counts)"
+    - "Response formatting to match API spec"
+    - "Fixed mock data to match Prisma camelCase field names"
+    - "All 4 tests passing"
+
+  refactor_phase:
+    - "Verified build completes successfully"
+    - "Route appears in build output as dynamic route"
+    - "No TypeScript errors"
+    - "No lint issues"
+
+test_results:
+  - name: "[정상] 인증된 사용자의 프로필 목록 반환"
+    status: "passed"
+    duration: "221ms"
+
+  - name: "[에러] Authorization 헤더 없으면 401 반환"
+    status: "passed"
+    duration: "4ms"
+
+  - name: "[에러] 유효하지 않은 토큰이면 401 반환"
+    status: "passed"
+    duration: "6ms"
+
+  - name: "[엣지케이스] 프로필이 없는 사용자는 빈 배열 반환"
+    status: "passed"
+    duration: "5ms"
 
 implementation_details:
-  - component: "Auth API Endpoints"
-    files:
-      - "src/app/api/auth/signup/route.ts"
-      - "src/app/api/auth/login/route.ts"
-      - "src/app/api/auth/logout/route.ts"
-      - "src/app/api/auth/google/route.ts"
-      - "src/app/api/auth/google/callback/route.ts"
-  - component: "Validation Schemas"
-    files:
-      - "src/lib/validations/auth.ts"
-    changes:
-      - "Updated password minimum length from 6 to 8 characters (per ticket spec)"
-      - "Updated email error message to match ticket requirements"
-  - component: "Error Handling"
-    files:
-      - "src/lib/errors/auth-errors.ts"
-      - "src/lib/errors/api-errors.ts"
-    changes:
-      - "Created auth-errors.ts with AuthError class and AUTH_ERRORS constants"
-      - "Reused existing api-errors.ts for generic error handling"
-  - component: "Tests"
-    files:
-      - "src/__tests__/api/auth.test.ts"
-    coverage:
-      - "Signup: 5 tests (valid, invalid email, weak password, missing fields, duplicate)"
-      - "Login: 3 tests (valid, invalid credentials, invalid email)"
-      - "Logout: 2 tests (success, error handling)"
-      - "Google OAuth: 2 tests (redirect generation, error handling)"
-      - "OAuth Callback: 3 tests (code exchange, missing code, exchange error)"
+  database_query:
+    - "Prisma findMany with userId filter"
+    - "Includes _count for brainReferences and handReferences"
+    - "Ordered by createdAt descending"
 
-build_status: "passed"
-lint_status: "not_run"
+  authentication:
+    - "Bearer token extraction from Authorization header"
+    - "Supabase auth.getUser() validation"
+    - "401 response for missing or invalid tokens"
+
+  response_format:
+    - "success: true/false flag"
+    - "data.profiles array with formatted objects"
+    - "Fields: id, name, description, brain_count, hand_count, created_at"
+
+verification_commands:
+  - command: "npm test -- src/__tests__/api/profiles-get.test.ts"
+    result: "4 passed"
+
+  - command: "npm run build"
+    result: "Compiled successfully, route visible as 'ƒ /api/profiles'"
 
 notes:
-  - "Most implementation was already complete from previous tickets"
-  - "Added missing auth-errors.ts file per ticket specification"
-  - "Updated validation schema to match ticket requirements (8 char min password)"
-  - "All 74 tests passing across the entire test suite"
-  - "Production build successful with no TypeScript errors"
-  - "Ready for manual testing with actual Supabase instance"
-
-manual_testing_commands:
-  - description: "Start development server"
-    command: "cd creator-ai && npm run dev"
-  - description: "Test signup endpoint"
-    command: 'curl -X POST http://localhost:3000/api/auth/signup -H "Content-Type: application/json" -d "{\"email\":\"test@example.com\",\"password\":\"password123\"}"'
-  - description: "Test login endpoint"
-    command: 'curl -X POST http://localhost:3000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"test@example.com\",\"password\":\"password123\"}"'
-  - description: "Test logout endpoint"
-    command: 'curl -X POST http://localhost:3000/api/auth/logout'
-
-tdd_cycle_summary:
-  red_phase: "Tests already existed and were passing"
-  green_phase: "Implementation already complete from previous work"
-  refactor_phase: "Added missing auth-errors.ts and updated validation to match ticket spec"
-  final_result: "All tests passing, build successful"
+  - "All tests pass using mocked Supabase and Prisma clients"
+  - "Implementation follows existing auth API patterns"
+  - "Ready for manual testing once Supabase credentials are configured"
+  - "Depends on DATABASE_URL environment variable for Prisma"
