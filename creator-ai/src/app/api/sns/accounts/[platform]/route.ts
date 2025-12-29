@@ -6,9 +6,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createRouteHandlerClient } from '@/lib/supabase/server'
 import { handleGenericError, createErrorResponse } from '@/lib/errors/api-errors'
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/lib/prisma'
+import { z } from 'zod'
 
-const prisma = new PrismaClient()
+// Platform validation schema
+const platformSchema = z.enum(['instagram', 'twitter', 'blog', 'linkedin'])
 
 interface RouteContext {
   params: Promise<{
@@ -32,6 +34,12 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
 
     if (!platform) {
       return createErrorResponse('INVALID_INPUT', 'Platform is required', 400)
+    }
+
+    // Validate platform
+    const validationResult = platformSchema.safeParse(platform)
+    if (!validationResult.success) {
+      return createErrorResponse('INVALID_INPUT', '유효하지 않은 플랫폼입니다', 400)
     }
 
     // Check if account exists
@@ -62,7 +70,5 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
     )
   } catch (error) {
     return handleGenericError(error)
-  } finally {
-    await prisma.$disconnect()
   }
 }

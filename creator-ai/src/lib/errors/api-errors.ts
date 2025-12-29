@@ -68,10 +68,10 @@ export function handleSupabaseError(error: any): NextResponse {
     return createErrorResponse('AUTH_ERROR', '이메일 인증이 필요합니다', 401)
   }
 
-  // Default error
+  // Default error - DO NOT expose internal error messages
   return createErrorResponse(
     'INTERNAL_ERROR',
-    error.message || '서버 오류가 발생했습니다',
+    '서버 오류가 발생했습니다',
     error.status || 500
   )
 }

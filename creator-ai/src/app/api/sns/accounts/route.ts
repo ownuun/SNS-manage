@@ -6,9 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createRouteHandlerClient } from '@/lib/supabase/server'
 import { handleGenericError, createErrorResponse } from '@/lib/errors/api-errors'
-import { PrismaClient } from '@prisma/client'
-
-const prisma = new PrismaClient()
+import { prisma } from '@/lib/prisma'
 
 export async function GET(request: NextRequest) {
   try {
@@ -28,7 +26,6 @@ export async function GET(request: NextRequest) {
       select: {
         platform: true,
         accountId: true,
-        accessToken: true,
         expiresAt: true,
         createdAt: true,
         updatedAt: true,
@@ -38,12 +35,12 @@ export async function GET(request: NextRequest) {
       },
     })
 
-    // Format response
+    // Format response (access_token removed for security)
     const accounts = snsAccounts.map((account) => ({
       platform: account.platform,
       account_id: account.accountId,
-      access_token: account.accessToken,
       expires_at: account.expiresAt?.toISOString() || null,
+      created_at: account.createdAt.toISOString(),
     }))
 
     return NextResponse.json(
@@ -57,7 +54,5 @@ export async function GET(request: NextRequest) {
     )
   } catch (error) {
     return handleGenericError(error)
-  } finally {
-    await prisma.$disconnect()
   }
 }

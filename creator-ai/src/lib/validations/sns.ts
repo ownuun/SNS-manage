@@ -17,8 +17,8 @@ export const postCompleteSchema = z.object({
  */
 export const historyQuerySchema = z.object({
   platform: z.enum(['instagram', 'twitter', 'blog']).optional(),
-  start_date: z.string().optional(),
-  end_date: z.string().optional(),
+  start_date: z.string().datetime({ message: 'ISO 8601 형식의 날짜가 필요합니다' }).optional(),
+  end_date: z.string().datetime({ message: 'ISO 8601 형식의 날짜가 필요합니다' }).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 })
