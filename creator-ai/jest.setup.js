@@ -1,4 +1,13 @@
 import '@testing-library/jest-dom'
+import { TextEncoder, TextDecoder } from 'util'
+
+// Polyfill for LangChain
+if (typeof global.TextEncoder === 'undefined') {
+  global.TextEncoder = TextEncoder
+}
+if (typeof global.TextDecoder === 'undefined') {
+  global.TextDecoder = TextDecoder
+}
 
 // Polyfill Web APIs for Next.js API routes testing
 class MockHeaders {
@@ -57,13 +66,66 @@ class MockResponse {
   }
 }
 
-global.Headers = MockHeaders
-global.Response = MockResponse
-global.Request = class MockRequest {
-  constructor(url, init) {
-    this.url = url
-    this.method = init?.method || 'GET'
-    this.headers = new MockHeaders(init?.headers)
-    this.body = init?.body
+// Only set if not already defined or if writable
+if (!global.Headers) {
+  global.Headers = MockHeaders
+}
+
+// For Response, check if it exists and is configurable
+try {
+  if (!global.Response || Object.getOwnPropertyDescriptor(global, 'Response')?.configurable) {
+    Object.defineProperty(global, 'Response', {
+      value: MockResponse,
+      writable: true,
+      configurable: true
+    })
   }
+} catch (e) {
+  // Response already exists and is not configurable, skip
+  console.log('Using existing Response implementation')
+}
+
+// For Request, also check configurability
+try {
+  if (!global.Request || Object.getOwnPropertyDescriptor(global, 'Request')?.configurable) {
+    Object.defineProperty(global, 'Request', {
+      value: class MockRequest {
+        constructor(url, init) {
+          this.url = url
+          this.method = init?.method || 'GET'
+          this.headers = new MockHeaders(init?.headers)
+          this._body = init?.body
+        }
+
+        async json() {
+          if (typeof this._body === 'string') {
+            return JSON.parse(this._body)
+          }
+          return this._body
+        }
+
+        async text() {
+          if (typeof this._body === 'string') {
+            return this._body
+          }
+          return JSON.stringify(this._body)
+        }
+
+        async arrayBuffer() {
+          const text = await this.text()
+          const buf = Buffer.from(text, 'utf8')
+          return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)
+        }
+
+        async blob() {
+          return new Blob([await this.text()])
+        }
+      },
+      writable: true,
+      configurable: true
+    })
+  }
+} catch (e) {
+  // Request already exists and is not configurable, skip
+  console.log('Using existing Request implementation')
 }
