@@ -1,0 +1,3 @@
+{
+  "/api/sns/twitter/post/route": "app/api/sns/twitter/post/route.js"
+}

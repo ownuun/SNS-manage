@@ -1,0 +1,3 @@
+{
+  "/api/sns/instagram/post/route": "app/api/sns/instagram/post/route.js"
+}

@@ -7,13 +7,13 @@
 
 # 📊 Current Status
 current_status:
-  current_wave: "Wave 4"
-  current_epic: "EPIC-004"
-  last_completed_wave: "Wave 3"
-  completed_waves: 3
-  completed_tickets: 10
+  current_wave: "Wave 6"
+  current_epic: "EPIC-005, EPIC-006, EPIC-007"
+  last_completed_wave: "Wave 5"
+  completed_waves: 5
+  completed_tickets: 19
   workflow_state: "awaiting_review"
-  overall_progress: "50.00%"
+  overall_progress: "83.33%"
   last_update: "2025-12-29"
 
 # 🌊 Wave Progress
@@ -37,6 +37,22 @@ wave_progress:
   Wave 3:
     status: "✅ Completed"
     completed_count: 4
+    blocked_count: 0
+    wave_progress: "100%"
+    started_at: "2025-12-29"
+    completed_at: "2025-12-29"
+
+  Wave 4:
+    status: "✅ Completed"
+    completed_count: 4
+    blocked_count: 0
+    wave_progress: "100%"
+    started_at: "2025-12-29"
+    completed_at: "2025-12-29"
+
+  Wave 5:
+    status: "✅ Completed"
+    completed_count: 5
     blocked_count: 0
     wave_progress: "100%"
     started_at: "2025-12-29"
@@ -100,6 +116,60 @@ completed_tickets:
     test_count: 5
     outputs: ["src/app/api/references/hand/route.ts"]
 
+  - ticket_id: "TICKET-011"
+    title: "레퍼런스 등록 UI"
+    status: "✅ Completed"
+    test_count: 6
+    outputs: ["src/app/(dashboard)/references/page.tsx", "src/__tests__/references-page.test.tsx"]
+
+  - ticket_id: "TICKET-012"
+    title: "pgvector 유사도 검색"
+    status: "✅ Completed"
+    test_count: 5
+    outputs: ["src/lib/search/similarity-search.ts", "src/app/api/references/search/route.ts", "src/__tests__/api/vector-search.test.ts"]
+
+  - ticket_id: "TICKET-013"
+    title: "LangChain 프롬프트 템플릿"
+    status: "✅ Completed"
+    test_count: 6
+    outputs: ["src/lib/langchain/prompt-templates.ts", "src/lib/ai/prompt-templates.ts", "src/__tests__/ai/prompt-templates.test.ts"]
+
+  - ticket_id: "TICKET-014"
+    title: "AI 글 생성 API"
+    status: "✅ Completed"
+    test_count: 8
+    outputs: ["src/app/api/generate/route.ts", "src/__tests__/api/generate-api.test.ts"]
+
+  - ticket_id: "TICKET-015"
+    title: "재생성 API"
+    status: "✅ Completed"
+    test_count: 6
+    outputs: ["src/app/api/regenerate/route.ts", "src/__tests__/api/regenerate-api.test.ts"]
+
+  - ticket_id: "TICKET-016"
+    title: "글쓰기 화면 UI 구현"
+    status: "✅ Completed"
+    test_count: 8
+    outputs: ["src/app/(dashboard)/generate/page.tsx", "src/__tests__/generate-page.test.tsx"]
+
+  - ticket_id: "TICKET-017"
+    title: "생성 결과 표시 UI"
+    status: "✅ Completed"
+    test_count: 7
+    outputs: ["src/app/(dashboard)/results/page.tsx", "src/__tests__/results-page.test.tsx"]
+
+  - ticket_id: "TICKET-020"
+    title: "Instagram Graph API 연동"
+    status: "✅ Completed"
+    test_count: 10
+    outputs: ["src/lib/sns/instagram-client.ts", "src/app/api/sns/instagram/*/route.ts", "src/__tests__/api/instagram-api.test.ts"]
+
+  - ticket_id: "TICKET-021"
+    title: "Twitter API v2 연동"
+    status: "✅ Completed"
+    test_count: 8
+    outputs: ["src/lib/sns/twitter-client.ts", "src/app/api/sns/twitter/*/route.ts", "src/__tests__/api/twitter-api.test.ts"]
+
 # ❌ Blocked Tickets
 blocked_tickets: []
 
@@ -139,13 +209,43 @@ artifacts:
   - "creator-ai/src/app/api/references/hand/route.ts"
   - "creator-ai/src/__tests__/api/hand-references-api.test.ts"
 
+  # Wave 4
+  - "creator-ai/src/app/(dashboard)/references/page.tsx"
+  - "creator-ai/src/__tests__/references-page.test.tsx"
+  - "creator-ai/src/lib/search/similarity-search.ts"
+  - "creator-ai/src/app/api/references/search/route.ts"
+  - "creator-ai/src/__tests__/api/vector-search.test.ts"
+  - "creator-ai/src/lib/langchain/prompt-templates.ts"
+  - "creator-ai/src/lib/ai/prompt-templates.ts"
+  - "creator-ai/src/__tests__/ai/prompt-templates.test.ts"
+  - "creator-ai/src/app/api/generate/route.ts"
+  - "creator-ai/src/__tests__/api/generate-api.test.ts"
+
+  # Wave 5
+  - "creator-ai/src/app/api/regenerate/route.ts"
+  - "creator-ai/src/__tests__/api/regenerate-api.test.ts"
+  - "creator-ai/src/app/(dashboard)/generate/page.tsx"
+  - "creator-ai/src/__tests__/generate-page.test.tsx"
+  - "creator-ai/src/app/(dashboard)/results/page.tsx"
+  - "creator-ai/src/__tests__/results-page.test.tsx"
+  - "creator-ai/src/lib/sns/instagram-client.ts"
+  - "creator-ai/src/app/api/sns/instagram/connect/route.ts"
+  - "creator-ai/src/app/api/sns/instagram/callback/route.ts"
+  - "creator-ai/src/app/api/sns/instagram/post/route.ts"
+  - "creator-ai/src/__tests__/api/instagram-api.test.ts"
+  - "creator-ai/src/lib/sns/twitter-client.ts"
+  - "creator-ai/src/app/api/sns/twitter/connect/route.ts"
+  - "creator-ai/src/app/api/sns/twitter/callback/route.ts"
+  - "creator-ai/src/app/api/sns/twitter/post/route.ts"
+  - "creator-ai/src/__tests__/api/twitter-api.test.ts"
+
 # 🎯 Next Session Context
 next_session:
-  next_wave: "Wave 4"
-  next_epic: "EPIC-004"
-  first_ticket: "TICKET-011"
+  next_wave: "Wave 6"
+  next_epic: "EPIC-005, EPIC-006, EPIC-007"
+  first_ticket: "TICKET-018"
   prerequisites_met: true
-  prerequisites_note: "프로필 UI 및 레퍼런스 API 완료"
+  prerequisites_note: "Wave 5 완료됨, Wave 6 준비 완료"
 
 ---
 

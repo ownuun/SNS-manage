@@ -7,11 +7,11 @@
 - 기술 스택: Next.js 16.x, React 19.x, TypeScript 5.x, Tailwind CSS 4.x
 
 ## 프로젝트 진행 상황
-- 완료 Wave: 4/6 (66.67%)
-- 전체 진행률: 66.67%
+- 완료 Wave: 5/6 (83.33%)
+- 전체 진행률: 83.33%
 - 최근 업데이트: 2025-12-29
-- Wave 4 상태: ✅ 완료 (4개 완료, 0개 Blocked)
-- 다음 단계: Wave 5 (EPIC-005 발행 시스템)
+- Wave 5 상태: ✅ 완료 (5개 완료, 0개 Blocked)
+- 다음 단계: Wave 6 (EPIC-006 SNS 계정 연동)
 
 ## 실행 환경
 - Node.js: v18+ (권장)
@@ -55,13 +55,14 @@ DATABASE_URL 설정 후 진행:
 4. 상세 가이드: creator-ai/PRISMA_SETUP_GUIDE.md 참조
 
 ## 다음 Wave 준비
-- Wave 5: 발행 시스템 (EPIC-005)
-- 선행 조건: 없음 (AI 글 생성 엔진 완료)
-- Wave 4 완료 항목:
-  - ✅ TICKET-011: 레퍼런스 등록 UI (6개 테스트 통과)
-  - ✅ TICKET-012: pgvector 유사도 검색 (5개 테스트 통과)
-  - ✅ TICKET-013: LangChain 프롬프트 템플릿 (6개 테스트 통과)
-  - ✅ TICKET-014: AI 글 생성 API (8개 테스트 통과)
+- Wave 6: SNS 계정 연동 및 포스팅 (EPIC-006)
+- 선행 조건: 없음 (AI 생성 및 에디터 완료)
+- Wave 5 완료 항목:
+  - ✅ TICKET-015: 재생성 API (6개 테스트 통과)
+  - ✅ TICKET-016: 글쓰기 화면 UI (8개 테스트 통과)
+  - ✅ TICKET-017: 생성 결과 표시 UI (7개 테스트 통과)
+  - ✅ TICKET-020: Instagram Graph API 연동 (10개 테스트 통과)
+  - ✅ TICKET-021: Twitter API v2 연동 (8개 테스트 통과)
 
 ## 개발 가이드
 ### 테스트

@@ -27,6 +27,7 @@ model User {
   profiles       Profile[]
   generatedPosts GeneratedPost[]
   snsAccounts    SnsAccount[]
+  snsConnections SnsConnection[]
   apiUsageLogs   ApiUsageLog[]
 
   @@index([email])
@@ -98,15 +99,17 @@ model HandReference {
 // 5. generated_posts - AI 생성 글
 // ========================================
 model GeneratedPost {
-  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  userId    String   @map("user_id") @db.Uuid
-  profileId String?  @map("profile_id") @db.Uuid
-  topic     String   @db.Text
-  platform  String   @db.VarChar(50)
-  content   String   @db.Text
-  metadata  Json?    @db.JsonB
-  posted    Boolean  @default(false)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  profileId      String?   @map("profile_id") @db.Uuid
+  topic          String    @db.Text
+  platform       String    @db.VarChar(50)
+  content        String    @db.Text
+  metadata       Json?     @db.JsonB
+  posted         Boolean   @default(false)
+  platformPostId String?   @map("platform_post_id") @db.VarChar(255)
+  postedAt       DateTime? @map("posted_at") @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
 
   // Relations
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -174,4 +177,27 @@ model ApiUsageLog {
   @@index([apiType])
   @@index([createdAt(sort: Desc)])
   @@map("api_usage_logs")
+}
+
+// ========================================
+// 9. sns_connections - SNS OAuth 연동
+// ========================================
+model SnsConnection {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  platform       String    @db.VarChar(50)
+  platformUserId String    @map("platform_user_id") @db.VarChar(255)
+  accessToken    String    @map("access_token") @db.Text
+  refreshToken   String?   @map("refresh_token") @db.Text
+  expiresAt      DateTime? @map("expires_at") @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, platform])
+  @@index([userId])
+  @@index([platform])
+  @@map("sns_connections")
 }

@@ -1,9 +1,11 @@
 {
   "/(auth)/login/page": "app/(auth)/login/page.js",
   "/(auth)/signup/page": "app/(auth)/signup/page.js",
+  "/(dashboard)/generate/page": "app/(dashboard)/generate/page.js",
   "/(dashboard)/profiles/create/page": "app/(dashboard)/profiles/create/page.js",
   "/(dashboard)/profiles/page": "app/(dashboard)/profiles/page.js",
   "/(dashboard)/references/page": "app/(dashboard)/references/page.js",
+  "/(dashboard)/results/page": "app/(dashboard)/results/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/api/auth/google/callback/route": "app/api/auth/google/callback/route.js",
@@ -16,5 +18,12 @@
   "/api/references/brain/route": "app/api/references/brain/route.js",
   "/api/references/hand/route": "app/api/references/hand/route.js",
   "/api/references/search/route": "app/api/references/search/route.js",
+  "/api/regenerate/route": "app/api/regenerate/route.js",
+  "/api/sns/instagram/callback/route": "app/api/sns/instagram/callback/route.js",
+  "/api/sns/instagram/connect/route": "app/api/sns/instagram/connect/route.js",
+  "/api/sns/instagram/post/route": "app/api/sns/instagram/post/route.js",
+  "/api/sns/twitter/callback/route": "app/api/sns/twitter/callback/route.js",
+  "/api/sns/twitter/connect/route": "app/api/sns/twitter/connect/route.js",
+  "/api/sns/twitter/post/route": "app/api/sns/twitter/post/route.js",
   "/page": "app/page.js"
 }

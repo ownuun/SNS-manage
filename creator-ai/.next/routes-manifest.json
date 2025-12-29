@@ -101,6 +101,54 @@
       "namedRegex": "^/api/references/search(?:/)?$"
     },
     {
+      "page": "/api/regenerate",
+      "regex": "^/api/regenerate(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/regenerate(?:/)?$"
+    },
+    {
+      "page": "/api/sns/instagram/callback",
+      "regex": "^/api/sns/instagram/callback(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sns/instagram/callback(?:/)?$"
+    },
+    {
+      "page": "/api/sns/instagram/connect",
+      "regex": "^/api/sns/instagram/connect(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sns/instagram/connect(?:/)?$"
+    },
+    {
+      "page": "/api/sns/instagram/post",
+      "regex": "^/api/sns/instagram/post(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sns/instagram/post(?:/)?$"
+    },
+    {
+      "page": "/api/sns/twitter/callback",
+      "regex": "^/api/sns/twitter/callback(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sns/twitter/callback(?:/)?$"
+    },
+    {
+      "page": "/api/sns/twitter/connect",
+      "regex": "^/api/sns/twitter/connect(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sns/twitter/connect(?:/)?$"
+    },
+    {
+      "page": "/api/sns/twitter/post",
+      "regex": "^/api/sns/twitter/post(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sns/twitter/post(?:/)?$"
+    },
+    {
+      "page": "/generate",
+      "regex": "^/generate(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/generate(?:/)?$"
+    },
+    {
       "page": "/login",
       "regex": "^/login(?:/)?$",
       "routeKeys": {},
@@ -123,6 +171,12 @@
       "regex": "^/references(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/references(?:/)?$"
+    },
+    {
+      "page": "/results",
+      "regex": "^/results(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/results(?:/)?$"
     },
     {
       "page": "/signup",

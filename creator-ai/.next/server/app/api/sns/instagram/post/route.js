@@ -1,0 +1,10 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/sns/instagram/post/route.js")
+R.c("server/chunks/[root-of-the-server]__5fe03092._.js")
+R.c("server/chunks/node_modules_zod_v4_classic_external_fa90cebf.js")
+R.c("server/chunks/_6ed1c089._.js")
+R.c("server/chunks/[root-of-the-server]__f408c708._.js")
+R.c("server/chunks/node_modules_@supabase_supabase-js_dist_index_mjs_669a44bf._.js")
+R.c("server/chunks/node_modules_zod_v4_classic_errors_6231ecd5.js")
+R.c("server/chunks/_next-internal_server_app_api_sns_instagram_post_route_actions_e2897be2.js")
+R.m(96251)
+module.exports=R.m(96251).exports

@@ -1,9 +1,11 @@
 {
   "/(auth)/login/page": "/login",
   "/(auth)/signup/page": "/signup",
+  "/(dashboard)/generate/page": "/generate",
   "/(dashboard)/profiles/create/page": "/profiles/create",
   "/(dashboard)/profiles/page": "/profiles",
   "/(dashboard)/references/page": "/references",
+  "/(dashboard)/results/page": "/results",
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
   "/api/auth/google/callback/route": "/api/auth/google/callback",
@@ -16,5 +18,12 @@
   "/api/references/brain/route": "/api/references/brain",
   "/api/references/hand/route": "/api/references/hand",
   "/api/references/search/route": "/api/references/search",
+  "/api/regenerate/route": "/api/regenerate",
+  "/api/sns/instagram/callback/route": "/api/sns/instagram/callback",
+  "/api/sns/instagram/connect/route": "/api/sns/instagram/connect",
+  "/api/sns/instagram/post/route": "/api/sns/instagram/post",
+  "/api/sns/twitter/callback/route": "/api/sns/twitter/callback",
+  "/api/sns/twitter/connect/route": "/api/sns/twitter/connect",
+  "/api/sns/twitter/post/route": "/api/sns/twitter/post",
   "/page": "/"
 }

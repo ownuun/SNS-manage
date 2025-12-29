@@ -65,6 +65,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../src/app/(dashboard)/generate/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/generate">> = Specific
+  const handler = {} as typeof import("../../src/app/(dashboard)/generate/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/(dashboard)/profiles/create/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/profiles/create">> = Specific
@@ -87,6 +96,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends AppPageConfig<"/references">> = Specific
   const handler = {} as typeof import("../../src/app/(dashboard)/references/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(dashboard)/results/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/results">> = Specific
+  const handler = {} as typeof import("../../src/app/(dashboard)/results/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
@@ -186,6 +204,69 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/references/search">> = Specific
   const handler = {} as typeof import("../../src/app/api/references/search/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/regenerate/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/regenerate">> = Specific
+  const handler = {} as typeof import("../../src/app/api/regenerate/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/sns/instagram/callback/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sns/instagram/callback">> = Specific
+  const handler = {} as typeof import("../../src/app/api/sns/instagram/callback/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/sns/instagram/connect/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sns/instagram/connect">> = Specific
+  const handler = {} as typeof import("../../src/app/api/sns/instagram/connect/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/sns/instagram/post/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sns/instagram/post">> = Specific
+  const handler = {} as typeof import("../../src/app/api/sns/instagram/post/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/sns/twitter/callback/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sns/twitter/callback">> = Specific
+  const handler = {} as typeof import("../../src/app/api/sns/twitter/callback/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/sns/twitter/connect/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sns/twitter/connect">> = Specific
+  const handler = {} as typeof import("../../src/app/api/sns/twitter/connect/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/sns/twitter/post/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sns/twitter/post">> = Specific
+  const handler = {} as typeof import("../../src/app/api/sns/twitter/post/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
